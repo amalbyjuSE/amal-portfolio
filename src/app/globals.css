@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-mute: var(--mute);
+  --color-accent: var(--accent);
+  --color-cyan: var(--cyan);
+}
+
+@theme {
+  --color-night: #0c0c0d;
+  --color-snow: #f3f2ee;
+  --color-violet: #ff8a5c;
+  --color-lime: #ff5a1f;
+  --color-coral: #ff5a1f;
+  --color-brand: #ff5a1f;
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-pulse-soft: pulse-soft 4s ease-in-out infinite;
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.08); }
+  }
+}
+
+:root {
+  --ink: #f6f5f1;
+  --ink-2: #ffffff;
+  --ink-3: #ecebe6;
+  --line: rgb(20 20 22 / 0.09);
+  --paper: #141416;
+  --mute: #6b6a66;
+  --accent: #d9480f;
+  --cyan: #e8743f;
+  --grid: rgb(20 20 22 / 0.045);
+  --glass-a: rgb(255 255 255 / 0.85);
+  --glass-b: rgb(255 255 255 / 0.6);
+  --outline: rgb(20 20 22 / 0.3);
+  --grad-1: #d9480f;
+  --grad-2: #d9480f;
+  --grad-3: #d9480f;
+  --grain: 0.03;
+  color-scheme: light;
+}
+.dark {
+  --ink: #0c0c0d;
+  --ink-2: #141415;
+  --ink-3: #1c1c1e;
+  --line: rgb(255 255 255 / 0.08);
+  --paper: #f3f2ee;
+  --mute: #8f8e8a;
+  --accent: #ff6a2b;
+  --cyan: #ff9a6c;
+  --grid: rgb(255 255 255 / 0.03);
+  --glass-a: rgb(255 255 255 / 0.05);
+  --glass-b: rgb(255 255 255 / 0.02);
+  --outline: rgb(243 242 238 / 0.4);
+  --grad-1: #ff6a2b;
+  --grad-2: #ff6a2b;
+  --grad-3: #ff6a2b;
+  --grain: 0.05;
+  color-scheme: dark;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+html { background: var(--ink); overflow-x: clip; transition: background-color 0.4s; }
+body {
+  background: transparent;
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+html.ab-loaded .preloader { display: none; }
+
+::selection { background: var(--color-brand); color: #fff; }
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5%, 4%); }
+  40% { transform: translate(4%, -6%); }
+  60% { transform: translate(-3%, 7%); }
+  80% { transform: translate(6%, -2%); }
+}
+
+.text-gradient {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+.text-gradient * { font-family: inherit; font-weight: inherit; }
+.text-outline {
+  -webkit-text-stroke: 1px var(--outline);
+  color: transparent;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.glass {
+  background: linear-gradient(180deg, var(--glass-a), var(--glass-b));
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(14px);
+}
+
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 90 31 / 0.1), transparent 45%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
